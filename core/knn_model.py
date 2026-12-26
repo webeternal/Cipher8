@@ -10,7 +10,7 @@ except ImportError:
 
 
 class DigitKNNModel:
-    def __init__(self, n_neighbors=5, test_size=2, random_state=42, enabled=True):
+    def __init__(self, n_neighbors=5, test_size=0.2, random_state=42, enabled=True):
         self.n_neighbors = n_neighbors
         self.test_size = test_size
         self.random_state = random_state

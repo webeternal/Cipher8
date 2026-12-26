@@ -14,7 +14,7 @@ class CLI:
 
         if self.knn_model.is_available:
             print(
-                f"KNN Model Status: Ready (Test Accuray: {self.knn_model.accuracy:.2f}%)"
+                f"KNN Model Status: Ready (Test Accuracy: {self.knn_model.accuracy:.2f}%)"
             )
         else:
             print("KNN Model Status: Unavailable (Manual labeling mode)")
@@ -105,6 +105,7 @@ class CLI:
                     continue
                 self.manager.accept_prediction(digit_image.image_id)
                 print(f"Saved: Accepted digit {record.model_prediction}.")
+                return True
 
             elif choice == "c":
                 raw_label = input("Enter digit (0-9): ").strip()
@@ -117,7 +118,7 @@ class CLI:
                     print(f"Invalid input: {error}")
 
             elif choice == "s":
-                self.manager.skipt_image(digit_image.image_id)
+                self.manager.skip_image(digit_image.image_id)
                 print("Skipped for now.")
                 return True
 

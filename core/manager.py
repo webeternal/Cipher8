@@ -4,7 +4,7 @@ from .models import ReviewRecord
 class ReviewManager:
     def __init__(self, valid_images, saved_records, knn_model, csv_handler, output_path):
         self.valid_images = valid_images
-        self.records = dict(valid_images)
+        self.records = dict(saved_records)
         self.knn_model = knn_model
         self.csv_handler = csv_handler
         self.output_path = output_path
@@ -26,7 +26,7 @@ class ReviewManager:
 
                 if (
                     not existing.is_reviewed()
-                    and existing.model_prediction in None
+                    and existing.model_prediction is None
                     and self.knn_model.is_available
                 ):
                     existing.model_prediction = self.knn_model.predict(img.pixels)
@@ -48,13 +48,13 @@ class ReviewManager:
 
     def accept_prediction(self, image_id):
         record = self.records[image_id]
-        if record.model_prediction in None:
-            raise ValueError("No model suggestion availabel to accept.")
+        if record.model_prediction is None:
+            raise ValueError("No model suggestion available to accept.")
         record.user_label = record.model_prediction
         record.status = "accepted"
         self.save_progress()
 
-    def set_mutual_label(self, image_id, label):
+    def set_manual_label(self, image_id, label):
         if not isinstance(label, int) or label < 0 or label > 9:
             raise ValueError("Digit label must be an integer between 0 and 9.")
         record = self.records[image_id]
@@ -84,4 +84,4 @@ class ReviewManager:
             status = self.records[img.image_id].status
             if status in summary:
                 summary[status] += 1
-            return summary
+        return summary

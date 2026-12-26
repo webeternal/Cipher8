@@ -68,7 +68,7 @@ class CSVHandler:
                 if row_number == 1 and row and row[0].strip().lower() == "image_id":
                     continue
 
-                raw_id = row[0].strip if row else ""
+                raw_id = row[0].strip() if row else ""
                 try:
                     digit_image = self._validate_row(row, seen_ids)
                     seen_ids.add(digit_image.image_id)

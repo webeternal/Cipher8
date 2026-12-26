@@ -5,3 +5,5 @@ tempCodeRunnerFile.py
 *.pyc
 .env
 .github
+sample_digits.csv
+review_results.csv

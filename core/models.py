@@ -24,7 +24,7 @@ class ReviewRecord:
         self.user_label = user_label
         self.status = status
 
-    def is_reviwed(self):
+    def is_reviewed(self):
         return self.status in ("accepted", "corrected", "manual")
 
     def to_csv_row(self):

@@ -5,6 +5,7 @@ try:
     from sklearn.metrics import accuracy_score
     from sklearn.model_selection import train_test_split
     from sklearn.neighbors import KNeighborsClassifier
+    SKLEARN_AVAILABLE = True
 except ImportError:
     SKLEARN_AVAILABLE = False
 
@@ -16,7 +17,7 @@ class DigitKNNModel:
         self.random_state = random_state
         self.enabled = enabled
         self.model = None
-        self.is_available = None
+        self.is_available = False
         self.accuracy = None
         self.error_message = None
 

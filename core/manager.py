@@ -2,11 +2,11 @@ from .models import ReviewRecord
 
 
 class ReviewManager:
-    def __init__(self, valid_images, saved_records, knn_model, io_handler, output_path):
+    def __init__(self, valid_images, saved_records, knn_model, csv_handler, output_path):
         self.valid_images = valid_images
         self.records = dict(valid_images)
         self.knn_model = knn_model
-        self.io_handler = io_handler
+        self.csv_handler = csv_handler
         self.output_path = output_path
         self._sync_records()
 
@@ -34,7 +34,7 @@ class ReviewManager:
         self.save_progress()
 
     def save_progress(self):
-        self.io_handler.save_review_records(self.output_path, self.records)
+        self.csv_handler.save_review_records(self.output_path, self.records)
 
     def get_unreviewed_images(self):
         unreviewed = []
